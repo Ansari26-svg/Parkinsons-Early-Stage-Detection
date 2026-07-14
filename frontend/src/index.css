@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 16px; /* Standard crisp web sizing for elegant, uncluttered clinical layouts */
+  }
+  body {
+    @apply font-['Inter',sans-serif] bg-neuro-900 text-neuro-100 transition-colors duration-300 antialiased selection:bg-neuro-indigo/30 selection:text-white;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-['Outfit',sans-serif] tracking-tight;
+  }
+}
+
+@layer components {
+  /* Premium Glassmorphic Card Styles */
+  .glass-panel {
+    @apply bg-neuro-800/80 backdrop-blur-md border border-neuro-700/60 rounded-2xl shadow-xl transition-all duration-300 hover:border-neuro-600/80;
+  }
+  
+  .glass-panel-interactive {
+    @apply glass-panel hover:shadow-2xl hover:shadow-neuro-indigo/10 hover:-translate-y-1 cursor-pointer;
+  }
+
+  .glass-header {
+    @apply bg-neuro-900/90 backdrop-blur-lg border-b border-neuro-800 sticky top-0 z-50 transition-colors duration-300 shadow-md;
+  }
+
+  /* Vibrant Buttons */
+  .btn-primary {
+    @apply px-5 py-2.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 hover:from-blue-500 hover:via-indigo-500 hover:to-cyan-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition-all duration-200 active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 bg-neuro-800 hover:bg-neuro-700 text-neuro-200 hover:text-white font-semibold rounded-xl border border-neuro-700 hover:border-neuro-600 transition-all duration-200 active:scale-95 flex items-center justify-center gap-2 shadow-sm;
+  }
+
+  .btn-emerald {
+    @apply px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-xl shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all duration-200 active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  /* Input fields */
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-neuro-900/90 border border-neuro-700 rounded-xl text-neuro-100 placeholder-neuro-500 focus:outline-none focus:border-neuro-indigo focus:ring-2 focus:ring-neuro-indigo/20 transition-all duration-200;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-neuro-900;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-neuro-700 rounded-full hover:bg-neuro-600 transition-colors;
+}
+
+/* High-Contrast Clinical Mode Overrides */
+html.high-contrast {
+  --bg-color: #000000;
+  --text-color: #FFFFFF;
+}
+html.high-contrast body {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+html.high-contrast .glass-panel,
+html.high-contrast .glass-panel-interactive {
+  background-color: #111111 !important;
+  border: 2px solid #FFFF00 !important;
+}
+html.high-contrast .btn-primary,
+html.high-contrast .btn-emerald {
+  background: #FFFF00 !important;
+  color: #000000 !important;
+  font-weight: 900 !important;
+  border: 2px solid #FFFFFF !important;
+}
+html.high-contrast text {
+  fill: #FFFFFF !important;
+}
+
+/* Premium Hospital-Grade Light Clinical Theme Overrides */
+html.light {
+  --bg-color: #f8fafc;
+  --text-color: #0f172a;
+}
+html.light body {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+html.light .glass-panel,
+html.light .glass-panel-interactive,
+html.light div[class*="bg-gradient-to-"],
+html.light section[class*="bg-gradient-to-"],
+html.light aside[class*="bg-gradient-to-"],
+html.light article[class*="bg-gradient-to-"] {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04) !important;
+}
+html.light .glass-header {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  background-image: none !important;
+  border-bottom: 1px solid #cbd5e1 !important;
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Universal Light Mode Background & Border Attribute Mappings */
+html.light [class*="bg-neuro-900"],
+html.light [class*="bg-neuro-950"],
+html.light [class*="bg-slate-900"],
+html.light [class*="bg-slate-950"] {
+  background-color: #f1f5f9 !important;
+  background-image: none !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+html.light [class*="bg-neuro-800"],
+html.light [class*="bg-slate-800"] {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,0.05) !important;
+}
+html.light [class*="border-neuro-"],
+html.light [class*="border-slate-"],
+html.light [class*="border-blue-"],
+html.light [class*="border-amber-"],
+html.light [class*="border-rose-"],
+html.light [class*="border-purple-"],
+html.light [class*="border-emerald-"] {
+  border-color: #cbd5e1 !important;
+}
+
+/* Universal Light Mode Text Color Mappings for Maximum Readability */
+html.light [class*="text-neuro-1"],
+html.light [class*="text-neuro-2"],
+html.light [class*="text-neuro-3"],
+html.light [class*="text-slate-1"],
+html.light [class*="text-slate-2"],
+html.light [class*="text-slate-3"] {
+  color: #0f172a !important; /* Pure Slate 900 for sharpest readability */
+}
+html.light [class*="text-neuro-4"],
+html.light [class*="text-neuro-5"],
+html.light [class*="text-slate-4"],
+html.light [class*="text-slate-5"] {
+  color: #475569 !important; /* Slate 600 for clean secondary subtitles and labels */
+  font-weight: 600 !important;
+}
+
+/* Light Mode Accent Text Colors - Deep Authoritative Clinical Shades */
+html.light [class*="text-amber-"],
+html.light [class*="text-yellow-"],
+html.light [class*="text-orange-"] {
+  color: #b45309 !important; /* Deep Bronze/Amber */
+}
+html.light [class*="text-emerald-"],
+html.light [class*="text-teal-"],
+html.light [class*="text-green-"] {
+  color: #047857 !important; /* Deep Clinical Emerald */
+}
+html.light [class*="text-purple-"],
+html.light [class*="text-indigo-"],
+html.light [class*="text-violet-"] {
+  color: #6d28d9 !important; /* Deep Clinical Violet */
+}
+html.light [class*="text-cyan-"],
+html.light [class*="text-blue-"],
+html.light [class*="text-sky-"] {
+  color: #0369a1 !important; /* Deep Medical Sapphire */
+}
+html.light [class*="text-rose-"],
+html.light [class*="text-red-"],
+html.light [class*="text-pink-"] {
+  color: #be123c !important; /* Deep Crimson */
+}
+
+/* Light mode heading and paragraph readability */
+html.light h1, html.light h2, html.light h3, html.light h4, html.light h5, html.light h6, html.light p, html.light span, html.light div {
+  color: inherit;
+}
+html.light .text-white:not(button):not(button *):not(a):not(a *):not(.btn-primary):not(.btn-primary *):not(.btn-emerald):not(.btn-emerald *):not([class*="bg-blue-6"]):not([class*="bg-blue-6"] *):not([class*="bg-indigo-6"]):not([class*="bg-indigo-6"] *):not([class*="bg-purple-6"]):not([class*="bg-purple-6"] *):not([class*="bg-rose-6"]):not([class*="bg-rose-6"] *):not([class*="bg-emerald-6"]):not([class*="bg-emerald-6"] *):not([class*="bg-cyan-6"]):not([class*="bg-cyan-6"] *):not([class*="bg-amber-6"]):not([class*="bg-amber-6"] *):not([class*="bg-orange-6"]):not([class*="bg-orange-6"] *),
+html.light [class*="text-white"]:not(button):not(button *):not(a):not(a *):not(.btn-primary):not(.btn-primary *):not(.btn-emerald):not(.btn-emerald *):not([class*="bg-blue-6"]):not([class*="bg-blue-6"] *):not([class*="bg-indigo-6"]):not([class*="bg-indigo-6"] *):not([class*="bg-purple-6"]):not([class*="bg-purple-6"] *):not([class*="bg-rose-6"]):not([class*="bg-rose-6"] *):not([class*="bg-emerald-6"]):not([class*="bg-emerald-6"] *):not([class*="bg-cyan-6"]):not([class*="bg-cyan-6"] *):not([class*="bg-amber-6"]):not([class*="bg-amber-6"] *):not([class*="bg-orange-6"]):not([class*="bg-orange-6"] *) {
+  color: #0f172a !important;
+}
+
+/* Light mode buttons, badges & interactive controls */
+html.light .btn-secondary {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #1e293b !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
+}
+html.light .btn-secondary:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+html.light .btn-primary,
+html.light button[class*="bg-blue-"],
+html.light button[class*="bg-indigo-"],
+html.light button[class*="bg-cyan-"] {
+  background-image: linear-gradient(to right, #0284c7, #2563eb) !important;
+  background-color: #0284c7 !important;
+  color: #ffffff !important;
+  border: 1px solid #0369a1 !important;
+  font-weight: 700 !important;
+}
+html.light .btn-emerald,
+html.light button[class*="bg-emerald-"],
+html.light button[class*="bg-green-"] {
+  background-image: linear-gradient(to right, #059669, #10b981) !important;
+  background-color: #059669 !important;
+  color: #ffffff !important;
+  border: 1px solid #047857 !important;
+  font-weight: 700 !important;
+}
+html.light button[class*="from-amber-"],
+html.light button[class*="bg-amber-"],
+html.light button[class*="bg-orange-"] {
+  background-image: linear-gradient(to right, #d97706, #ea580c) !important;
+  background-color: #d97706 !important;
+  color: #ffffff !important;
+  border: 1px solid #b45309 !important;
+  font-weight: 700 !important;
+}
+html.light input[type="range"] {
+  background-color: #cbd5e1 !important;
+}
+html.light .input-field {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+html.light table th {
+  color: #1e293b !important;
+  border-bottom-color: #cbd5e1 !important;
+  background-color: #f8fafc !important;
+}
+html.light table td {
+  border-bottom-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+html.light table tr:hover {
+  background-color: #f8fafc !important;
+}

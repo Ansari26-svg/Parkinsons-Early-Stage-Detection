@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Build outputs
+frontend/dist/
+backend/dist/
+*.log
+.DS_Store
+
+# Test / Cache
+.pytest_cache/
+.coverage
+htmlcov/
